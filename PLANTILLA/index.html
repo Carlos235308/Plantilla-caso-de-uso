@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escenario de Caso de Uso - Formato Completo</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #e8e8e8;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+.toolbar {
+  max-width: 900px;
+  margin: 0 auto 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.toolbar button {
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 10px 18px;
+  border: 1px solid #000;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.toolbar button:hover { background: #333; }
+
+#btn-limpiar {
+  background: #fff;
+  color: #000;
+}
+#btn-limpiar:hover { background: #eee; }
+
+#hoja {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #000;
+}
+
+table.tabla-caso {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+table.tabla-caso td {
+  border: 1px solid #000;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+td.etiqueta {
+  width: 26%;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+
+td.valor { width: 74%; }
+
+td.id-unico {
+  width: 30%;
+  font-weight: bold;
+  background: #f2f2f2;
+  white-space: nowrap;
+}
+
+.id-input {
+  font-weight: normal;
+  width: 100px;
+}
+
+td.titulo-seccion {
+  font-weight: bold;
+  text-align: center;
+  background: #d9d9d9;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: .5px;
+}
+
+tr.cabecera-pasos td {
+  font-weight: bold;
+  background: #f2f2f2;
+  text-align: left;
+}
+
+tr.cabecera-pasos td:nth-child(1) { width: 60%; }
+tr.cabecera-pasos td:nth-child(2) { width: 40%; }
+
+td.paso-num {
+  width: 26px;
+  text-align: center;
+  font-weight: bold;
+  background: #f8f8f8;
+}
+
+td.paso-desc, td.paso-info { width: auto; }
+
+input[type="text"], select, textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #999;
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  padding: 3px 2px;
+  background: transparent;
+  resize: vertical;
+}
+
+input[type="text"]:focus, select:focus, textarea:focus {
+  outline: none;
+  border-bottom: 1px solid #000;
+  background: #fafafa;
+}
+
+textarea { min-height: 34px; line-height: 1.4; }
+
+label.check {
+  display: inline-block;
+  margin-right: 24px;
+  font-size: 0.85rem;
+}
+
+label.check input { margin-right: 4px; }
+
+.agregar-fila { text-align: left; border: none; padding: 6px 2px; }
+
+#btn-agregar-paso {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+  background: #fff;
+  border: 1px dashed #000;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+#btn-agregar-paso:hover { background: #f0f0f0; }
+
+.pie {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #555;
+  font-style: italic;
+  margin-top: 14px;
+}
+
+/* ---------- impresión ---------- */
+@media print {
+  body { background: #fff; padding: 0; }
+  #hoja { border: none; padding: 0; max-width: none; }
+  .no-print, .toolbar, #btn-agregar-paso, .agregar-fila { display: none !important; }
+  table.tabla-caso { font-size: 10pt; }
+  input, select, textarea { border-bottom: 1px solid #000; }
+  tr, td { page-break-inside: avoid; }
+  @page { margin: 14mm; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button id="btn-imprimir">Imprimir / Guardar PDF</button>
+  <button id="btn-limpiar">Limpiar</button>
+</div>
+
+<main id="hoja">
+
+  <table class="tabla-caso">
+    <tbody>
+
+      <tr>
+        <td class="etiqueta">Nombre del caso de uso:</td>
+        <td class="valor" colspan="2"><input type="text" id="nombre"></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Área:</td>
+        <td class="valor"><input type="text" id="area"></td>
+        <td class="id-unico" rowspan="1">ID: <input type="text" id="id-unico" class="id-input"></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Actor(es):</td>
+        <td class="valor" colspan="2"><input type="text" id="actores"></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Interesados:</td>
+        <td class="valor" colspan="2"><input type="text" id="interesados"></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Nivel:</td>
+        <td class="valor" colspan="2">
+          <select id="nivel">
+            <option value="">Seleccionar…</option>
+            <option>Blanco</option>
+            <option>Cometa</option>
+            <option selected>Azul</option>
+            <option>Índigo</option>
+            <option>Negro</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Descripción:</td>
+        <td class="valor" colspan="2"><textarea id="descripcion" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Evento desencadenador:</td>
+        <td class="valor" colspan="2"><textarea id="evento" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Tipo de desencadenador:</td>
+        <td class="valor" colspan="2">
+          <label class="check"><input type="checkbox" id="tipo-externo"> Externo</label>
+          <label class="check"><input type="checkbox" id="tipo-temporal"> Temporal</label>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="titulo-seccion" colspan="3">Pasos realizados (ruta principal)</td>
+      </tr>
+
+      <tr class="cabecera-pasos">
+        <td colspan="2">Pasos realizados</td>
+        <td>Información para los pasos</td>
+      </tr>
+
+    </tbody>
+
+    <tbody id="filas-pasos"></tbody>
+
+    <tbody>
+
+      <tr class="no-print">
+        <td colspan="3" class="agregar-fila">
+          <button id="btn-agregar-paso" type="button">+ Agregar paso</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Precondiciones:</td>
+        <td class="valor" colspan="2"><textarea id="precondiciones" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Postcondiciones:</td>
+        <td class="valor" colspan="2"><textarea id="postcondiciones" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Suposiciones:</td>
+        <td class="valor" colspan="2"><textarea id="suposiciones" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Garantía de éxito:</td>
+        <td class="valor" colspan="2"><textarea id="garantia-exito" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Garantía mínima:</td>
+        <td class="valor" colspan="2"><textarea id="garantia-minima" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Requerimientos cumplidos:</td>
+        <td class="valor" colspan="2"><textarea id="requerimientos" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Cuestiones pendientes:</td>
+        <td class="valor" colspan="2"><textarea id="cuestiones" rows="2"></textarea></td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Prioridad:</td>
+        <td class="valor" colspan="2">
+          <select id="prioridad">
+            <option value="">Seleccionar…</option>
+            <option>Alta</option>
+            <option>Media</option>
+            <option>Baja</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="etiqueta">Riesgo:</td>
+        <td class="valor" colspan="2">
+          <select id="riesgo">
+            <option value="">Seleccionar…</option>
+            <option>Alto</option>
+            <option>Medio</option>
+            <option>Bajo</option>
+          </select>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+ 
+
+</main>
+
+<script>
+function crearFilaPaso(n) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="paso-num">${n}</td>
+    <td class="paso-desc"><textarea rows="1" placeholder="Descripción del paso ${n}"></textarea></td>
+    <td class="paso-info"><textarea rows="1" placeholder="Información asociada"></textarea></td>
+  `;
+  return tr;
+}
+
+let contadorPasos = 0;
+
+function agregarPaso() {
+  contadorPasos++;
+  document.getElementById('filas-pasos').appendChild(crearFilaPaso(contadorPasos));
+}
+
+function limpiarFormulario() {
+  if (!confirm('¿Limpiar todos los campos?')) return;
+
+  document.querySelectorAll('#hoja input[type="text"], #hoja textarea').forEach(el => el.value = '');
+  document.querySelectorAll('#hoja select').forEach(el => el.selectedIndex = 0);
+  document.querySelectorAll('#hoja input[type="checkbox"]').forEach(el => el.checked = false);
+
+  document.getElementById('filas-pasos').innerHTML = '';
+  contadorPasos = 0;
+  for (let i = 0; i < 6; i++) agregarPaso();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  for (let i = 0; i < 6; i++) agregarPaso();
+
+  document.getElementById('btn-agregar-paso').addEventListener('click', agregarPaso);
+  document.getElementById('btn-imprimir').addEventListener('click', () => window.print());
+  document.getElementById('btn-limpiar').addEventListener('click', limpiarFormulario);
+});
+
+</script>
+</body>
+</html>
